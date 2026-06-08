@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Giải pháp Số hóa — Stella Pharm 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#01020d;--bg2:#030618;--ink:#e8eeff;--ink-2:#93a8d4;--ink-3:#4f6494;--ink-4:#2b3a5c;
+  --line:#0e1a36;--line-2:#162040;
+  --accent:#1a6fff;--accent-2:#5da0ff;--accent-3:#a8cfff;
+  --cyan:#00d4ff;--cyan-2:#80eaff;--gold:#f5c842;
+  --nav-bg:rgba(1,2,13,0.96);--nav-border:#0e1a36;
+  --grid-line:rgba(26,111,255,0.04);
+  --font:'Be Vietnam Pro',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html.light{
+  --bg:#f0f4ff;--bg2:#e4ecff;--ink:#0a1230;--ink-2:#2a4080;--ink-3:#5a78c0;--ink-4:#9ab0e0;
+  --line:#c8d8ff;--accent:#2060e0;--accent-2:#3070d0;--accent-3:#1848b0;
+  --cyan:#0090c0;--cyan-2:#40b8e0;--gold:#c09000;
+  --nav-bg:rgba(240,244,255,0.97);--nav-border:#c8d8ff;
+  --grid-line:rgba(26,80,200,0.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);height:100%;transition:background .3s,color .3s}
+
+.nav{display:flex;align-items:center;padding:0 28px;height:50px;background:var(--nav-bg);border-bottom:1px solid var(--nav-border);position:sticky;top:0;z-index:300;backdrop-filter:blur(14px);gap:0}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-right:28px;flex-shrink:0}
+.nav-brand .ndot{width:8px;height:8px;border-radius:50%;background:#2d5a3d;box-shadow:0 0 0 3px rgba(45,90,61,.25),0 0 10px rgba(45,90,61,.5)}
+.nav-tabs{display:flex;gap:2px;flex:1}
+.nav-tab{padding:5px 16px;font-size:12px;font-weight:500;color:var(--ink-3);background:transparent;border:none;border-radius:6px;cursor:pointer;letter-spacing:.04em;transition:all .18s;white-space:nowrap}
+.nav-tab:hover{color:var(--ink-2);background:rgba(45,90,61,.1)}
+.nav-tab.active{color:#4caf78;background:rgba(45,90,61,.18)}
+.theme-toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);cursor:pointer;padding:6px 14px;border-radius:6px;border:1px solid var(--nav-border);background:transparent;transition:all .18s;white-space:nowrap;flex-shrink:0}
+.theme-toggle:hover{color:var(--ink-2);border-color:#2d5a3d}
+.page{display:none}.page.visible{display:flex;flex-direction:column;height:calc(100vh - 50px);overflow:hidden}
+
+/* ═══ PAGE 1 STAIRCASE ═══ */
+.ov-scene{width:100%;flex:1;min-height:0;position:relative;overflow:hidden;padding:38px 56px 0;
+  background:radial-gradient(1200px 700px at 80% 110%,rgba(45,90,61,.12),transparent 60%),
+             radial-gradient(600px 400px at 10% -5%,rgba(0,180,100,.05),transparent 55%),
+             linear-gradient(160deg,var(--bg) 0%,var(--bg2) 40%,var(--bg) 100%)}
+html.light .ov-scene{background:radial-gradient(1200px 700px at 80% 110%,rgba(45,90,61,.07),transparent 60%),linear-gradient(160deg,#f0f4ff 0%,#e8f4ee 40%,#f0f4ff 100%)}
+.ov-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:80px 80px;mask-image:linear-gradient(180deg,rgba(0,0,0,.5) 0%,transparent 80%)}
+.ov-top{display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:3}
+.ov-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.ov-hero{font-size:clamp(30px,4vw,60px);font-weight:900;letter-spacing:-.03em;line-height:.92;
+  background:linear-gradient(135deg,#4caf78 0%,#80d4a0 35%,var(--ink) 60%,#2d5a3d 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(45,90,61,.35))}
+.ov-subtitle{font-size:clamp(12px,1.2vw,15px);font-weight:500;color:var(--ink-2);margin:6px 0 0;line-height:1.4}
+.ov-subtitle .em{color:#80d4a0;font-weight:600}
+.stairs-area{position:relative;margin-top:22px;height:calc(100vh - 230px);min-height:380px}
+.stairs-svg-layer{position:absolute;inset:0;pointer-events:none;z-index:4}
+.stairs-svg-layer svg{width:100%;height:100%;display:block;overflow:visible}
+.stairs-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:10px}
+.step{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.riser{position:relative;width:100%;padding:15px 13px 13px;display:flex;flex-direction:column;
+  border:1px solid rgba(45,90,61,.18);border-top:1px solid rgba(45,90,61,.35);
+  box-shadow:inset 0 1px 0 rgba(80,180,100,.06),0 0 0 1px rgba(0,0,0,.4);cursor:pointer;transition:filter .15s}
+.riser:hover{filter:brightness(1.12)}
+.riser::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(45,90,61,.3),transparent)}
+.step.s0 .riser{height:22%;background:linear-gradient(170deg,#0a0d18,#060910);border-top-color:rgba(80,80,120,.4)}
+.step.s1 .riser{height:38%;background:linear-gradient(170deg,#0c1020,#07091a)}
+.step.s2 .riser{height:55%;background:linear-gradient(170deg,#0c1530,#080e24)}
+.step.s3 .riser{height:73%;background:linear-gradient(170deg,#0d2018,#091408);border-top-color:rgba(45,90,61,.5)}
+.step.s4 .riser{height:100%;background:linear-gradient(170deg,rgba(45,140,80,.38) 0%,rgba(20,80,40,.28) 35%,rgba(8,22,14,.55) 70%,#060d08 100%);border-top:2px solid #4caf78;border-color:rgba(45,90,61,.4);box-shadow:inset 0 1px 0 rgba(76,175,120,.45),0 -24px 70px -12px rgba(45,140,80,.35)}
+html.light .step.s0 .riser{background:linear-gradient(170deg,#dceedd,#e8f4ee);border-color:#b0d0b8;border-top-color:#90b8a0;box-shadow:none}
+html.light .step.s1 .riser{background:linear-gradient(170deg,#cce8d0,#d8f0dc);border-color:#a0c8b0;border-top-color:#78b890;box-shadow:none}
+html.light .step.s2 .riser{background:linear-gradient(170deg,#bcdabc,#ccdbcc);border-color:#88c8a0;border-top-color:#5890a0;box-shadow:none}
+html.light .step.s3 .riser{background:linear-gradient(170deg,#a8d0a8,#b8e0b8);border-color:#60a870;border-top-color:#38a060;box-shadow:none}
+html.light .step.s4 .riser{background:linear-gradient(170deg,rgba(30,120,70,.18),rgba(200,240,210,.5));border-top:2px solid #4caf78;box-shadow:0 -12px 40px -8px rgba(20,100,60,.15)}
+.riser .en{font-family:var(--mono);font-size:clamp(7px,.7vw,9px);font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.step.s3 .en{color:#80d4a0}.step.s4 .en{color:#4caf78}
+.riser .vi-name{font-size:clamp(11px,1.1vw,14px);font-weight:700;color:var(--ink);margin:0 0 3px;line-height:1.2}
+.step.s3 .vi-name,.step.s4 .vi-name{color:#fff}
+html.light .step.s3 .vi-name,html.light .step.s4 .vi-name{color:var(--ink)}
+.riser .tagline{font-size:clamp(9px,.85vw,11px);font-weight:600;color:#80d4a0;margin:0 0 3px;line-height:1.3}
+.step.s3 .tagline{color:#80d4a0}.step.s4 .tagline{color:#4caf78}
+.riser .desc{font-size:clamp(9px,.78vw,11px);color:var(--ink-2);line-height:1.5;margin:3px 0 0}
+.step.s3 .desc,.step.s4 .desc{color:#c0e8d0}
+html.light .step.s3 .desc,html.light .step.s4 .desc{color:var(--ink-2)}
+.riser .mods-mini{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.riser .mod-pill{font-size:8.5px;padding:2px 5px;border-radius:3px;font-weight:500;border:1px solid rgba(45,90,61,.2);background:rgba(45,90,61,.07);color:var(--ink-3)}
+.step.s3 .mod-pill{border-color:rgba(45,90,61,.35);color:#80d4a0;background:rgba(45,90,61,.12)}
+.step.s4 .mod-pill{border-color:rgba(76,175,120,.35);color:#4caf78;background:rgba(76,175,120,.09)}
+.riser .flag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:#4caf78;border:1px solid rgba(76,175,120,.4);background:rgba(76,175,120,.07);padding:2px 7px;border-radius:3px;margin-bottom:6px;align-self:flex-start}
+.flag::before{content:'';width:4px;height:4px;border-radius:50%;background:#4caf78}
+.top-star{position:absolute;top:-52px;right:6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.goal-label{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#f5c842;text-shadow:0 0 14px rgba(245,200,66,.7)}
+.star-3d-wrap{position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.star-glow-ring{position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(245,200,66,.22),transparent 70%);animation:pulseGlow 1.8s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+.star-3d{width:26px;height:26px;filter:drop-shadow(0 0 3px rgba(255,240,100,1)) drop-shadow(0 0 8px rgba(245,200,66,.9)) drop-shadow(0 0 18px rgba(245,140,0,.6))}
+.ov-footer{display:flex;align-items:center;justify-content:space-between;padding:8px 0 12px;color:var(--ink-3);font-size:clamp(10px,.9vw,12px);font-weight:500}
+.legend-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dot-s{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ink-4);margin-right:5px;vertical-align:middle}
+.dot-s.warm{background:#2d5a3d;box-shadow:0 0 0 3px rgba(45,90,61,.2)}
+.dot-s.hottest{background:#4caf78;box-shadow:0 0 0 3px rgba(76,175,120,.2)}
+
+/* ═══ PAGE 2 TECHMAP ═══ */
+.tm-page{background:#f0f2f7;flex:1;display:flex;flex-direction:column;overflow:hidden}
+.tm-card{background:#fff;border:1px solid #dce0ee;margin:0;flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.hrow{display:grid;grid-template-columns:18% 1fr 22% 1fr;border-bottom:2px solid #e4e8f4;flex-shrink:0}
+.hcell{padding:8px 10px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#222;display:flex;align-items:center;justify-content:center;gap:7px;border-right:1px solid #e4e8f4}
+.hcell:last-child{border-right:none}
+.hn{color:#fff;font-size:8px;padding:3px 9px;border-radius:10px;letter-spacing:.06em;font-weight:800;flex-shrink:0}
+.mgrid{display:grid;grid-template-columns:18% 1fr 22% 1fr;align-items:start;position:relative;flex:1;overflow-y:auto;overflow-x:hidden;min-height:0}
+.mcell{padding:12px 10px;border-right:1px solid #e4e8f4;position:relative;height:100%}
+.mcell:last-child{border-right:none}
+#overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.zone{border:1.5px dashed;border-radius:10px;padding:12px 10px}
+.prow{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.prow:last-of-type{margin-bottom:0}
+.pico{font-size:18px;flex-shrink:0}
+.parr{flex:1;height:1px;background:#ccc;position:relative;min-width:8px}
+.parr::after{content:'▶';position:absolute;right:-5px;top:-6px;font-size:8px;color:#bbb}
+.sbox{border:1.5px solid #f5a623;border-radius:7px;padding:5px 8px;background:#fff9f0;font-size:10px;font-weight:700;color:#c07010;cursor:pointer;transition:all .12s;text-align:center;flex-shrink:0;min-width:82px}
+.sbox:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.sbox.active{border-color:#e8440a;box-shadow:0 0 0 3px rgba(232,68,10,.12)}
+.stch{font-size:8px;font-weight:500;margin-top:1px;color:#e8440a}
+.sbox.bl{border-color:#1a4fa0;background:#eef3ff;color:#1a4fa0}.sbox.bl .stch{color:#1a4fa0}
+.sbox.gr{border-color:#2d5a3d;background:#f0faf5;color:#2d5a3d}.sbox.gr .stch{color:#1a9e6c}
+.blbl{font-size:9px;color:#bbb;text-align:center;margin-top:6px;font-style:italic}
+.bx{border:1.5px solid;border-radius:8px;padding:6px 8px;background:#fff;cursor:pointer;transition:all .14s;text-align:center;display:block;width:100%}
+.bx:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.bx.active{box-shadow:0 0 0 3px rgba(45,90,61,.18)!important}
+.bn{font-size:10px;font-weight:600;color:#111;line-height:1.3}
+.bt{font-size:8.5px;font-weight:600;margin-top:2px}
+.bs{font-size:8px;color:#999;margin-top:2px;line-height:1.3}
+.bx.gr1{border-color:#2d5a3d;background:#f0faf5}.bx.gr1 .bt{color:#2d5a3d}
+.bx.gr2{border-color:#3d8e6c;background:#e8f6ee}.bx.gr2 .bt{color:#1a7050}
+.bx.gr3{border-color:#2dc98a;background:#e0faf2}.bx.gr3 .bt{color:#1a9e6c}
+.bx.bl{border-color:#3d6ef5;background:#f0f4ff}.bx.bl .bt{color:#3d6ef5}
+.bx.pu{border-color:#7c5cfc;background:#f8f5ff}.bx.pu .bt{color:#5830d8}
+.bx.or{border-color:#f5a623;background:#fff9f0}.bx.or .bt{color:#c07010}
+.bx.cy{border-color:#00b8d4;background:#e8fafe}.bx.cy .bt{color:#007890}
+.bx.rd{border-color:#e84545;background:#fff5f5}.bx.rd .bt{color:#c01010}
+/* col2 */
+.c2top{display:flex;align-items:center;gap:5px}
+.c2bot{display:flex;gap:10px;margin-top:10px;align-items:flex-start}
+.etl-lbl{font-size:9px;color:#e8440a;font-weight:700;text-align:center}
+.hl{height:2px;background:#ddd;flex:1;position:relative;min-width:10px}
+.hl .pk{position:absolute;top:-3px;width:6px;height:6px;border-radius:50%;animation:pkH var(--d,2s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes pkH{0%{left:-3px;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 3px);opacity:0}}
+@keyframes pkV{0%{top:-3px;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 3px);opacity:0}}
+.hat{font-size:9px;color:#bbb;flex-shrink:0}
+.harr{display:flex;align-items:center}
+/* col3 */
+.c3wrap{display:flex;flex-direction:column;gap:5px}
+.c3row{display:flex;align-items:center;gap:5px}
+.m-badge{font-size:8px;font-weight:800;padding:2px 5px;border-radius:3px;color:#fff;flex-shrink:0}
+/* col4 — giám sát */
+.gs-group{border:1px solid #e4e8f4;border-radius:8px;overflow:hidden;margin-bottom:5px}
+.gs-head{padding:4px 9px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #e4e8f4}
+.gs-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px}
+.gs-item{border:1px solid;border-radius:5px;padding:3px 6px;cursor:pointer;transition:all .12s}
+.gs-item:hover{transform:translateY(-1px)}
+.gs-item.active{box-shadow:0 0 0 2px}
+.gs-id{font-size:8px;font-weight:800;letter-spacing:.06em}
+.gs-name{font-size:10px;font-weight:600;color:#111;line-height:1.25;margin-top:1px}
+.gs-adv{grid-column:1/-1}
+/* BC group — green */
+.g-bc .gs-head{background:#e8f5ee;color:#1a6a3a}
+.g-bc .gs-item{border-color:#90d0b0;background:#f5fdf8}
+.g-bc .gs-id{color:#1a6a3a}
+.g-bc .gs-item:hover{background:#e0f5e8}
+.g-bc .gs-item.active{box-shadow:0 0 0 2px #2d8a5a;background:#dcf0e8}
+/* AI group — purple */
+.g-ai .gs-head{background:#f0ecff;color:#4820a0}
+.g-ai .gs-item{border-color:#b090f0;background:#f8f5ff}
+.g-ai .gs-id{color:#4820a0}
+.g-ai .gs-item:hover{background:#eee8ff}
+.g-ai .gs-item.active{box-shadow:0 0 0 2px #7c5cfc;background:#e4dcff}
+/* Alert group — red-orange */
+.g-alert .gs-head{background:#fff3ec;color:#c04010}
+.g-alert .gs-item{border-color:#f0a880;background:#fff8f4}
+.g-alert .gs-id{color:#c04010}
+.g-alert .gs-item:hover{background:#ffeee4}
+.g-alert .gs-item.active{box-shadow:0 0 0 2px #e86030;background:#ffe4d0}
+/* legend */
+.legend{padding:6px 16px;background:#fafbfe;border-top:1px solid #eef0f8;display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex-shrink:0}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#555}
+/* drawer */
+.drawer{display:none;border-top:2px solid #2d5a3d;padding:12px 18px;background:#f0faf5;animation:fadeUp .16s ease;flex-shrink:0;max-height:36%;overflow-y:auto}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.dbadge{font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:#e8f5ee;color:#1a6a3a;border:1px solid #a0d8b8;flex-shrink:0;margin-top:2px}
+.dname{font-size:16px;font-weight:800;color:#0e4030;line-height:1.2}
+.dtech{font-size:11px;color:#888;margin-top:3px}
+.dclose{margin-left:auto;width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:#aaa}
+.dclose:hover{background:#fee;color:#c00}
+.dbody{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dlbl{font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bbb;margin-bottom:5px}
+.drow{display:flex;gap:5px;padding:3px 0;border-bottom:1px solid #eaeef8}
+.drow:last-child{border-bottom:none}
+.ddot{width:4px;height:4px;border-radius:50%;background:#2d5a3d;flex-shrink:0;margin-top:5px}
+.dtxt{font-size:11px;color:#555;line-height:1.5}
+
+/* ═══ PAGE 3 OUTPUT ═══ */
+.out-page{background:#f0f2f7;flex:1;overflow-y:auto;padding:28px 36px 60px}
+.out-h1{font-size:20px;font-weight:800;color:#0e2d1a;margin-bottom:4px}
+.out-sub{font-size:12px;color:#508060;margin-bottom:22px}
+.out-2col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.out-card{background:#fff;border:1px solid #dce0ee;border-radius:12px;overflow:hidden}
+.out-card-hd{padding:15px 18px 13px;border-bottom:1px solid #eef0f8}
+.out-card-hd-icon{font-size:24px;margin-bottom:5px}
+.out-card-hd-title{font-size:15px;font-weight:800;color:#111;margin-bottom:2px}
+.out-card-hd-sub{font-size:11px;font-weight:500;line-height:1.5}
+.out-card-body{padding:14px 18px 18px}
+.rpt-item{border:1px solid #e4e8f4;border-radius:8px;padding:11px 13px;margin-bottom:7px;background:#fafbfe;transition:all .12s}
+.rpt-item:hover{border-color:#2d8a5a;transform:translateX(2px)}
+.rpt-item:last-child{margin-bottom:0}
+.rpt-num{font-size:9px;font-weight:800;letter-spacing:.1em;margin-bottom:3px;font-family:monospace}
+.rpt-name{font-size:12px;font-weight:700;color:#111;margin-bottom:4px}
+.rpt-desc{font-size:11px;color:#556;line-height:1.6}
+.rpt-meta{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.rpt-chip{font-size:9.5px;padding:2px 7px;border-radius:3px;font-weight:600;border:1px solid}
+.ai-item{border:1px solid #c8b0f0;border-radius:8px;padding:11px 13px;margin-bottom:7px;background:#faf8ff;transition:all .12s}
+.ai-item:hover{border-color:#7c5cfc;transform:translateX(2px)}
+.ai-item:last-child{margin-bottom:0}
+.ai-num{font-size:9px;font-weight:800;letter-spacing:.1em;margin-bottom:3px;font-family:monospace;color:#5830d8}
+.ai-name{font-size:12px;font-weight:700;color:#111;margin-bottom:4px}
+.ai-desc{font-size:11px;color:#556;line-height:1.6}
+.ai-eg{margin-top:7px;padding:7px 10px;background:#f0ecff;border-radius:5px;font-size:10px;color:#5830d8;border-left:3px solid #7c5cfc;font-style:italic;line-height:1.6}
+.ai-meta{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
+.ai-chip{font-size:9.5px;padding:2px 7px;border-radius:3px;font-weight:600;border:1px solid #c0a8f0;background:#f0ecff;color:#5830d8}
+.users-table{width:100%;border-collapse:collapse;font-size:12px}
+.users-table th{background:#e8f5ee;padding:8px 12px;text-align:left;font-weight:700;color:#1a6a3a;border-bottom:2px solid #a0d8b8;font-size:11px}
+.users-table td{padding:8px 12px;border-bottom:1px solid #eef0f8;color:#333;vertical-align:middle}
+.users-table tr:hover td{background:#f5fdf8}
+.u-badge{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;color:#fff;margin:1px}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(45,90,61,.25);border-radius:2px}
+/* Mart → Giám sát inline arrow */
+.marr{width:22px;flex-shrink:0;height:2px;background:linear-gradient(90deg,#ddd,var(--mc));position:relative;align-self:center;border-radius:1px}
+.marr::after{content:'▶';position:absolute;right:-6px;top:-5px;font-size:8px;color:var(--mc)}
+.marr::before{content:'';position:absolute;top:-3px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--mc);animation:pkH var(--md,2s) linear var(--mdl,0s) infinite;opacity:.8}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand"><span class="ndot"></span>STELLA PHARM</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-page="ov">Tổng quan</button>
+    <button class="nav-tab" data-page="tm">Techmap</button>
+    <button class="nav-tab" data-page="out">Giám sát &amp; Kết quả</button>
+  </div>
+  <button class="theme-toggle" id="themeBtn">
+    <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+</nav>
+
+<!-- ═══ PAGE 1: STAIRCASE ═══ -->
+<div class="page visible" id="page-ov">
+<div class="ov-scene">
+  <div class="ov-grid"></div>
+  <div class="ov-top">
+    <div>
+      <div class="ov-kicker">Technology Solution Map · Stella Pharm × Base.vn · 2026</div>
+      <h1 class="ov-hero">STELLA PHARM</h1>
+      <p class="ov-subtitle">5 Tầng Nền tảng <span class="em">Số hóa Quản trị Dược — GMP Compliant</span></p>
+    </div>
+    <div style="font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.16em;text-transform:uppercase;text-align:right">v2026<br>Data-Driven</div>
+  </div>
+
+  <div class="stairs-area">
+    <div class="stairs-svg-layer">
+      <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="tB" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="1200" y2="0">
+            <stop offset="0%" stop-color="rgba(45,90,61,0)"/><stop offset="30%" stop-color="rgba(45,90,61,0.3)"/>
+            <stop offset="80%" stop-color="rgba(80,180,120,0.9)"/><stop offset="100%" stop-color="rgba(180,240,210,1)"/>
+          </linearGradient>
+          <linearGradient id="tC" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="1200" y2="0">
+            <stop offset="0%" stop-color="rgba(76,175,120,0)"/><stop offset="40%" stop-color="rgba(76,175,120,0.5)"/>
+            <stop offset="95%" stop-color="rgba(140,220,170,1)"/><stop offset="100%" stop-color="#fff"/>
+          </linearGradient>
+          <filter id="hL"><feGaussianBlur stdDeviation="12"/></filter>
+          <filter id="hM"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="hS"><feGaussianBlur stdDeviation="2"/></filter>
+          <filter id="cG"><feGaussianBlur stdDeviation="14"/></filter>
+          <path id="climbPath" d="M 20 488 C 250 500, 600 380, 850 200 S 1120 30, 1180 8" fill="none"/>
+          <g id="spark"><circle r="1.5" fill="#80d4a0"/><circle r="3" fill="rgba(76,175,120,0.6)" filter="url(#hS)"/></g>
+        </defs>
+        <path d="M 20 488 C 250 500, 600 380, 850 200 S 1120 30, 1180 8" stroke="rgba(45,90,61,0.07)" stroke-width="1.5" stroke-dasharray="3 10" fill="none"/>
+        <path id="tBH" d="M 20 488 C 250 500, 600 380, 850 200 S 1120 30, 1180 8" stroke="url(#tB)" stroke-width="20" stroke-linecap="round" filter="url(#hL)" fill="none" opacity=".8"/>
+        <path id="tCG" d="M 20 488 C 250 500, 600 380, 850 200 S 1120 30, 1180 8" stroke="url(#tC)" stroke-width="8" stroke-linecap="round" filter="url(#hM)" fill="none" opacity=".95"/>
+        <path id="tBE" d="M 20 488 C 250 500, 600 380, 850 200 S 1120 30, 1180 8" stroke="url(#tB)" stroke-width="3" stroke-linecap="round" filter="url(#hS)" fill="none"/>
+        <path id="tCr" d="M 20 488 C 250 500, 600 380, 850 200 S 1120 30, 1180 8" stroke="url(#tC)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <g id="climbArrow" opacity="0">
+          <polygon points="0,0 -70,-20 -46,0 -70,20" fill="rgba(45,160,90,.4)" filter="url(#hL)"/>
+          <polygon points="0,0 -70,-20 -46,0 -70,20" fill="rgba(140,220,170,.55)" filter="url(#hM)"/>
+          <polygon points="0,0 -70,-20 -46,0 -70,20" fill="#f0fff5" opacity=".95"/>
+          <circle cx="0" cy="0" r="6" fill="#fff" filter="url(#cG)"/>
+          <circle cx="0" cy="0" r="2" fill="#fff"/>
+        </g>
+        <g id="comet" opacity="0">
+          <circle r="26" fill="rgba(45,150,90,.32)" filter="url(#cG)"/>
+          <circle r="14" fill="rgba(76,175,120,.65)" filter="url(#cG)"/>
+          <circle r="6" fill="#fff" filter="url(#hM)"/>
+          <circle r="2" fill="#fff"/>
+        </g>
+        <g id="sparkles"></g>
+      </svg>
+    </div>
+
+    <div class="stairs-grid">
+      <article class="step s0" data-goto="tm">
+        <div class="riser">
+          <div class="en">Foundation</div>
+          <p class="vi-name">Nền tảng Dữ liệu</p>
+          <p class="tagline">Định nghĩa đối tượng nghiệp vụ Dược</p>
+          <p class="desc">Xây dựng các data object cốt lõi: lô SX, sản phẩm, nguyên liệu, NCC, nhân sự — trước khi vận hành.</p>
+          <div class="mods-mini"><span class="mod-pill">Lô sản xuất</span><span class="mod-pill">Sản phẩm</span><span class="mod-pill">Nhân sự</span></div>
+        </div>
+      </article>
+      <article class="step s1" data-goto="tm">
+        <div class="riser">
+          <div class="en">Operations</div>
+          <p class="vi-name">Vận hành SX &amp; Chất lượng</p>
+          <p class="tagline">Quy trình GMP chuẩn hóa toàn nhà máy</p>
+          <p class="desc">Kiểm soát lô SX, hồ sơ batch record, QC kiểm nghiệm, quản lý deviation theo chuẩn GMP.</p>
+          <div class="mods-mini"><span class="mod-pill">Batch Record</span><span class="mod-pill">QC Test</span><span class="mod-pill">Deviation</span><span class="mod-pill">CAPA</span></div>
+        </div>
+      </article>
+      <article class="step s2" data-goto="tm">
+        <div class="riser">
+          <div class="en">Digitize</div>
+          <p class="vi-name">Số hóa Nguồn Dữ liệu</p>
+          <p class="tagline">BASE · ERP · Excel Legacy</p>
+          <p class="desc">BASE ghi nhận nghiệp vụ QA/QC. ERP đồng bộ kế hoạch SX &amp; tài chính. Excel/File số hóa hồ sơ legacy.</p>
+          <div class="mods-mini"><span class="mod-pill">BASE</span><span class="mod-pill">ERP/SAP</span><span class="mod-pill">Excel / File</span><span class="mod-pill">OCR</span></div>
+        </div>
+      </article>
+      <article class="step s3" data-goto="tm">
+        <div class="riser">
+          <div class="en">Data Platform</div>
+          <p class="vi-name">Kho Dữ liệu Tập trung</p>
+          <p class="tagline">Single source of truth — GMP Audit Trail</p>
+          <p class="desc">Data Lake → BigQuery DWH → 6 Data Mart nghiệp vụ. Claude AI làm giàu tự động các trường ⚡.</p>
+          <div class="mods-mini"><span class="mod-pill">GCS Lake</span><span class="mod-pill">BigQuery</span><span class="mod-pill">6 Data Mart</span><span class="mod-pill">Claude ⚡</span></div>
+        </div>
+      </article>
+      <article class="step s4" data-goto="out">
+        <div class="top-star">
+          <span class="goal-label">GOAL</span>
+          <div class="star-3d-wrap">
+            <div class="star-glow-ring"></div>
+            <svg class="star-3d" viewBox="0 0 32 32" fill="none">
+              <defs><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff5cc"/><stop offset="30%" stop-color="#f5c842"/><stop offset="70%" stop-color="#d4940a"/><stop offset="100%" stop-color="#8b5e00"/></linearGradient></defs>
+              <polygon points="16,2 19.1,11.3 29,11.3 21.4,17.1 24.5,26.4 16,20.6 7.5,26.4 10.6,17.1 3,11.3 12.9,11.3" fill="url(#gS)" stroke="#c8830a" stroke-width="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="riser">
+          <div class="flag">Goal · AI Layer</div>
+          <div class="en">Intelligence</div>
+          <p class="vi-name">AI Giám sát Quản trị</p>
+          <p class="tagline">AI nhìn thấy toàn bộ nhà máy dược</p>
+          <p class="desc">Claude kết nối 6 Mart — lãnh đạo giám sát dashboard GMP, nhận alert tức thì về deviation &amp; lô hold, hỏi đáp dữ liệu.</p>
+          <div class="mods-mini"><span class="mod-pill">Dashboard</span><span class="mod-pill">Alert GMP</span><span class="mod-pill">AI Chat</span><span class="mod-pill">Forecast RA</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="ov-footer">
+    <div class="legend-row">
+      <span><span class="dot-s"></span>Nền tảng</span>
+      <span><span class="dot-s"></span>Vận hành SX &amp; QA/QC</span>
+      <span><span class="dot-s"></span>Số hóa · BASE/ERP/Excel</span>
+      <span style="color:#80d4a0"><span class="dot-s warm"></span>Kho dữ liệu</span>
+      <span style="color:#4caf78"><span class="dot-s hottest"></span>AI Giám sát ✦</span>
+    </div>
+    <div style="font-family:var(--mono);font-size:10px">Stella Pharm · 2026</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE 2: TECHMAP ═══ -->
+<div class="page" id="page-tm">
+<div class="tm-page">
+<div class="tm-card" id="card">
+
+<div class="hrow">
+  <div class="hcell"><span class="hn" style="background:#c07010">1</span>SỐ HÓA</div>
+  <div class="hcell"><span class="hn" style="background:#1a4fa0">2</span>LƯU TRỮ &amp; XỬ LÝ</div>
+  <div class="hcell"><span class="hn" style="background:#2d5a3d">3</span>DATA MART</div>
+  <div class="hcell"><span class="hn" style="background:#1a6a3a">4</span>GIÁM SÁT</div>
+</div>
+
+<div class="mgrid" id="mgrid">
+<svg id="overlay"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs></svg>
+
+<!-- COL 1 -->
+<div class="mcell">
+<div class="zone" style="border-color:#f5c060;background:#fffdf4">
+  <div class="prow">
+    <span class="pico">👤</span>
+    <div class="parr"></div>
+    <div class="sbox" id="s-base" data-pick="base">
+      BASE<div class="stch">QA · QC · Sản xuất</div>
+    </div>
+  </div>
+  <div class="prow">
+    <span class="pico">👤</span>
+    <div class="parr"></div>
+    <div class="sbox bl" id="s-erp" data-pick="erp">
+      ERP / SAP<div class="stch" style="color:#1a4fa0">Kế hoạch · Tài chính</div>
+    </div>
+  </div>
+  <div class="prow" style="margin-bottom:0">
+    <span class="pico">👤</span>
+    <div class="parr"></div>
+    <div class="sbox gr" id="s-excel" data-pick="excel">
+      Excel / File<div class="stch" style="color:#1a9e6c">OCR · Legacy RA</div>
+    </div>
+  </div>
+  <div class="blbl">API · Webhook · Batch</div>
+</div>
+</div>
+
+<!-- COL 2 -->
+<div class="mcell" style="padding:0">
+  <div style="padding:10px 10px 8px;border-bottom:1.5px dashed #c8d8f0;background:#f5f8ff">
+    <div style="font-size:8px;font-weight:700;color:#1a4fa0;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Tầng lưu trữ</div>
+    <div class="c2top" style="align-items:flex-end;gap:0;justify-content:flex-start">
+      <div style="flex-shrink:0">
+        <div style="font-size:8px;color:#3d6ef5;font-weight:600;margin-bottom:3px;white-space:nowrap">Airbyte · n8n</div>
+        <div class="bx bl" id="b-lake" data-pick="lake" style="width:84px">
+          <div class="bn" style="font-size:10px">Data Lake</div>
+          <div class="bt">GCS · Raw</div>
+          <div class="bs">immutable</div>
+        </div>
+      </div>
+      <div style="flex-shrink:0;text-align:center;padding:0 10px;display:flex;flex-direction:column;align-items:center;padding-bottom:10px;min-width:60px">
+        <div class="etl-lbl" style="margin-bottom:3px">ETL</div>
+        <div class="harr" style="width:50px"><div class="hl" style="background:#f5c090;width:100%"><div class="pk" style="background:#e8440a;--d:1.4s;--dl:0s"></div></div><div class="hat" style="color:#e8440a">▶</div></div>
+      </div>
+      <div style="flex-shrink:0">
+        <div style="font-size:8px;color:#2dc98a;font-weight:600;margin-bottom:3px;white-space:nowrap">BigQuery</div>
+        <div class="bx gr3" id="b-dwh" data-pick="dwh" style="width:110px">
+          <div class="bn" style="font-size:10px">Data Warehouse</div>
+          <div class="bt">Star schema</div>
+          <div class="bs">Dataform DAG</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:10px 11px 12px;background:#fffdf6;border-top:1.5px dashed #e8d090">
+    <div style="font-size:8px;font-weight:700;color:#c07010;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:5px"><span style="background:#c07010;color:#fff;font-size:7px;padding:1px 6px;border-radius:8px">5</span>GIÁM SÁT HỆ THỐNG</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px;margin-left:20px">
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:2px">
+          <div style="width:5px;height:5px;border-radius:50%;background:#f5a623;position:relative">
+            <div class="pk" style="width:5px;height:5px;border-radius:50%;background:#f5a623;position:absolute;top:-1px;left:-1px;animation:pkV 1.8s linear 0s infinite;--d:1.8s;--dl:0s"></div>
+          </div>
+          <div style="width:1px;height:8px;background:linear-gradient(180deg,#f5a623,#ddd)"></div>
+          <div style="font-size:7px;color:#aaa">▼</div>
+        </div>
+        <div class="bx or" id="b-n8n" data-pick="n8n" style="width:100%;padding:5px 7px">
+          <div class="bn" style="font-size:9px">Monitoring</div>
+          <div class="bt" style="font-size:8px">Google Cloud · n8n</div>
+        </div>
+        <div style="display:flex;width:100%;align-items:flex-start">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center">
+            <div style="width:1px;height:8px;background:#ddd;position:relative">
+              <div class="pk" style="width:4px;height:4px;border-radius:50%;background:#f5a623;position:absolute;left:-1.5px;top:0;animation:pkV 1.6s linear .4s infinite;--d:1.6s;--dl:.4s"></div>
+            </div>
+            <div style="font-size:6px;color:#aaa">▼</div>
+            <div class="bx or" id="b-scheduler" data-pick="scheduler" style="width:100%;padding:4px 5px">
+              <div class="bn" style="font-size:8.5px">Mail Alert</div>
+              <div class="bt" style="font-size:7px">Gmail · SMTP</div>
+            </div>
+          </div>
+          <div style="width:6px;flex-shrink:0;height:8px;border-top:1px solid #ddd;border-right:1px solid #ddd;border-radius:0 4px 0 0"></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center">
+            <div style="width:1px;height:8px;background:#ddd;position:relative">
+              <div class="pk" style="width:4px;height:4px;border-radius:50%;background:#f5a623;position:absolute;left:-1.5px;top:0;animation:pkV 1.6s linear .8s infinite;--d:1.6s;--dl:.8s"></div>
+            </div>
+            <div style="font-size:6px;color:#aaa">▼</div>
+            <div class="bx or" id="b-alert" data-pick="alert_sys" style="width:100%;padding:4px 5px">
+              <div class="bn" style="font-size:8.5px">Base Msg</div>
+              <div class="bt" style="font-size:7px">Zalo · Webhook</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px">
+        <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:2px">
+          <div class="pk" style="width:5px;height:5px;border-radius:50%;background:#2d5a3d;position:relative;animation:pkV 2s linear .2s infinite;--d:2s;--dl:.2s"></div>
+          <div style="width:1px;height:8px;background:linear-gradient(180deg,#2d5a3d,#ddd)"></div>
+          <div style="font-size:7px;color:#aaa">▼</div>
+        </div>
+        <div class="bx gr1" id="b-claude" data-pick="claude" style="width:100%;padding:5px 7px">
+          <div class="bn" style="font-size:9px">Backlog &amp; AI</div>
+          <div class="bt" style="font-size:8px">Claude API · Retry</div>
+          <div class="bs" style="font-size:7.5px">DLQ · PostgreSQL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COL 3 — 6 Data Mart Stella Pharm -->
+<div class="mcell">
+<div class="c3wrap">
+  <div style="font-size:8px;font-weight:700;color:#2d5a3d;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px">6 Data Mart nghiệp vụ</div>
+  <div class="c3row">
+    <span class="m-badge" style="background:#2d5a3d">M1</span>
+    <div class="bx gr1" style="flex:1" id="b-m1" data-pick="m1">
+      <div class="bn">Chất lượng / Deviation</div>
+      <div class="bt">QA · QC · ⚡ CAPA</div>
+    </div>
+    <div class="marr" style="--mc:#2d5a3d;--md:2.0s;--mdl:0.0s"></div>
+  </div>
+  <div class="c3row">
+    <span class="m-badge" style="background:#3d7a5a">M2</span>
+    <div class="bx gr2" style="flex:1" id="b-m2" data-pick="m2">
+      <div class="bn">Lô sản xuất</div>
+      <div class="bt">Batch · Hold · Xuất kho</div>
+    </div>
+    <div class="marr" style="--mc:#3d7a5a;--md:2.1s;--mdl:0.3s"></div>
+  </div>
+  <div class="c3row">
+    <span class="m-badge" style="background:#1a9e6c">M3</span>
+    <div class="bx gr3" style="flex:1" id="b-m3" data-pick="m3">
+      <div class="bn">Đăng ký sản phẩm</div>
+      <div class="bt">RA Tracker · ⚡ AI</div>
+    </div>
+    <div class="marr" style="--mc:#1a9e6c;--md:2.2s;--mdl:0.6s"></div>
+  </div>
+  <div class="c3row">
+    <span class="m-badge" style="background:#7c5cfc">M4</span>
+    <div class="bx pu" style="flex:1" id="b-m4" data-pick="m4">
+      <div class="bn">R&D Pipeline</div>
+      <div class="bt">Phát triển SP · Gate</div>
+    </div>
+    <div class="marr" style="--mc:#7c5cfc;--md:2.3s;--mdl:0.9s"></div>
+  </div>
+  <div class="c3row">
+    <span class="m-badge" style="background:#c07010">M5</span>
+    <div class="bx or" style="flex:1" id="b-m5" data-pick="m5">
+      <div class="bn">Chuỗi cung ứng</div>
+      <div class="bt">NCC · NVL · ⚡ Rủi ro</div>
+    </div>
+    <div class="marr" style="--mc:#c07010;--md:2.4s;--mdl:1.2s"></div>
+  </div>
+  <div class="c3row">
+    <span class="m-badge" style="background:#1a4fa0">M6</span>
+    <div class="bx bl" style="flex:1" id="b-m6" data-pick="m6">
+      <div class="bn">Tài chính vận hành</div>
+      <div class="bt">Thu · Chi · Tạm ứng</div>
+    </div>
+    <div class="marr" style="--mc:#1a4fa0;--md:2.5s;--mdl:1.5s"></div>
+  </div>
+</div>
+</div>
+
+<!-- COL 4: GIÁM SÁT — Stella Pharm -->
+<div class="mcell">
+  <!-- Dashboard BC -->
+  <div class="gs-group g-bc">
+    <div class="gs-head">📊 Dashboard Báo cáo</div>
+    <div class="gs-grid">
+      <div class="gs-item" id="u-bc1" data-pick="bc1"><div class="gs-id">BC01</div><div class="gs-name">Chất lượng &amp; Sai lệch</div></div>
+      <div class="gs-item" id="u-bc2" data-pick="bc2"><div class="gs-id">BC02</div><div class="gs-name">Theo dõi Lô SX</div></div>
+      <div class="gs-item" id="u-bc3" data-pick="bc3"><div class="gs-id">BC03</div><div class="gs-name">Đăng ký Sản phẩm</div></div>
+      <div class="gs-item" id="u-bc4" data-pick="bc4"><div class="gs-id">BC04</div><div class="gs-name">Chuỗi Cung ứng</div></div>
+      <div class="gs-item" id="u-bc5" data-pick="bc5"><div class="gs-id">BC05</div><div class="gs-name">Pipeline R&amp;D</div></div>
+      <div class="gs-item" id="u-bc6" data-pick="bc6"><div class="gs-id">BC06</div><div class="gs-name">Tài chính Vận hành</div></div>
+    </div>
+  </div>
+  <!-- Alert -->
+  <div class="gs-group g-alert">
+    <div class="gs-head">🔔 Cảnh báo Giám sát</div>
+    <div class="gs-grid">
+      <div class="gs-item" id="u-al1" data-pick="al1"><div class="gs-id">AL01</div><div class="gs-name">Lô Hold / Sai lệch</div></div>
+      <div class="gs-item" id="u-al2" data-pick="al2"><div class="gs-id">AL02</div><div class="gs-name">RA Sắp hết Hiệu lực</div></div>
+      <div class="gs-item gs-adv" id="u-al3" data-pick="al3"><div class="gs-id">AL03</div><div class="gs-name">NCC Giao trễ · Chuỗi Cung ứng</div></div>
+    </div>
+  </div>
+  <!-- AI -->
+  <div class="gs-group g-ai" style="margin-bottom:0">
+    <div class="gs-head">🤖 AI Trợ lý Quản trị</div>
+    <div class="gs-grid">
+      <div class="gs-item" id="u-ai1" data-pick="ai1"><div class="gs-id">AI01</div><div class="gs-name">Hỏi đáp Nội bộ</div></div>
+      <div class="gs-item" id="u-ai2" data-pick="ai2"><div class="gs-id">AI02</div><div class="gs-name">Tóm tắt Tự động</div></div>
+      <div class="gs-item gs-adv" id="u-ai3" data-pick="ai3"><div class="gs-id">AI03</div><div class="gs-name">Dự báo &amp; Xu hướng RA</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:9px;color:#bbb;margin-top:5px">Click để xem chi tiết</div>
+</div>
+
+</div><!-- /mgrid -->
+
+<div class="legend">
+  <span style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#aaa">Chú thích</span>
+  <div class="leg-item">
+    <svg width="28" height="10" viewBox="0 0 28 10"><path d="M0 5 Q14 5 28 5" stroke="#1a4fa0" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/></svg>
+    Nguồn → Lake
+  </div>
+  <div class="leg-item"><span style="font-size:9px;color:#e8440a;font-weight:700;padding:2px 6px;border:1px solid #f5c090;border-radius:3px;background:#fff8f0">ETL</span> Lake → DWH</div>
+  <div class="leg-item"><span style="font-size:9px;color:#2d5a3d;font-weight:700;padding:2px 6px;border:1px solid #a0d0a0;border-radius:3px;background:#f0faf5">⚡</span> Claude tự động enrichment</div>
+  <div class="leg-item"><span style="padding:2px 6px;border:1px solid #2d5a3d;border-radius:3px;background:#e8f5ee;font-size:9px;color:#2d5a3d;font-weight:700">M1–M6</span> Data Mart · click chi tiết</div>
+  <span style="margin-left:auto;font-size:10px;color:#bbb;font-style:italic">Stella Pharm · 2026</span>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="dhead">
+    <div class="dbadge" id="db"></div>
+    <div><div class="dname" id="dn"></div><div class="dtech" id="dt"></div></div>
+    <div class="dclose" id="drawerClose">✕</div>
+  </div>
+  <div class="dbody" id="dd"></div>
+</div>
+</div><!-- /tm-card -->
+</div>
+</div><!-- /page-tm -->
+
+<!-- ═══ PAGE 3: GIÁM SÁT & KẾT QUẢ — Stella Pharm ═══ -->
+<div class="page" id="page-out">
+<div class="out-page">
+  <div class="out-h1">Giám sát &amp; Kết quả</div>
+  <div class="out-sub">Dashboard tự động · Cảnh báo GMP realtime · AI Trợ lý quản trị cho lãnh đạo Stella Pharm</div>
+
+  <div class="out-2col">
+    <div class="out-card">
+      <div class="out-card-hd" style="background:#e8f5ee;border-color:#a0d8b8">
+        <div class="out-card-hd-icon">📊</div>
+        <div class="out-card-hd-title">Dashboard Báo cáo Quản trị</div>
+        <div class="out-card-hd-sub" style="color:#1a6a3a">Looker Studio · Tự động refresh · Phân quyền theo vai trò · GMP Audit Trail</div>
+      </div>
+      <div class="out-card-body">
+        <div class="rpt-item">
+          <div class="rpt-num" style="color:#2d5a3d">BC01 — QUALITY &amp; DEVIATION DASHBOARD</div>
+          <div class="rpt-name">Tổng quan Chất lượng &amp; Kiểm soát Sai lệch</div>
+          <div class="rpt-desc">Số deviation mở theo phân xưởng. Thời gian xử lý sự cố trung bình. Tỷ lệ mẫu trả kết quả đúng hạn. ⚡ AI theo dõi xu hướng và đề xuất phân xưởng cần audit ưu tiên.</div>
+          <div class="rpt-meta">
+            <span class="rpt-chip" style="border-color:#a0d8b8;background:#e8f5ee;color:#2d5a3d">M1 QA/QC</span>
+            <span class="rpt-chip" style="border-color:#a0d8b8;background:#e8f5ee;color:#2d5a3d">Hàng ngày</span>
+            <span class="rpt-chip" style="border-color:#a0d8b8;background:#e8f5ee;color:#2d5a3d">BGĐ · QA Manager · Trưởng PX</span>
+          </div>
+        </div>
+        <div class="rpt-item">
+          <div class="rpt-num" style="color:#3d7a5a">BC02 — BATCH TRACKING DASHBOARD</div>
+          <div class="rpt-name">Theo dõi Lô Sản xuất &amp; Tình trạng Xuất kho</div>
+          <div class="rpt-desc">Số lô theo trạng thái × phân xưởng. Ngày xuất xưởng DK vs TT. Số lô bị hold / tái SX. Tỷ lệ lô đạt KCS lần đầu. Cam kết giao hàng xuất khẩu.</div>
+          <div class="rpt-meta">
+            <span class="rpt-chip" style="border-color:#90d0b0;background:#eef8f2;color:#3d7a5a">M2 Batch</span>
+            <span class="rpt-chip" style="border-color:#90d0b0;background:#eef8f2;color:#3d7a5a">Hàng ngày</span>
+            <span class="rpt-chip" style="border-color:#90d0b0;background:#eef8f2;color:#3d7a5a">BGĐ · Production · QA</span>
+          </div>
+        </div>
+        <div class="rpt-item">
+          <div class="rpt-num" style="color:#1a9e6c">BC03 — RA TRACKER</div>
+          <div class="rpt-name">Đăng ký Sản phẩm &amp; Pipeline Thị trường Xuất khẩu</div>
+          <div class="rpt-desc">Hồ sơ theo trạng thái × thị trường (7 nước). Sản phẩm sắp hết hiệu lực gia hạn. Số lần thay đổi bổ sung. ⚡ AI dự báo pipeline doanh thu 12 tháng từ hồ sơ RA.</div>
+          <div class="rpt-meta">
+            <span class="rpt-chip" style="border-color:#80d0a8;background:#e8f8f0;color:#1a9e6c">M3 RA</span>
+            <span class="rpt-chip" style="border-color:#80d0a8;background:#e8f8f0;color:#1a9e6c">Hàng tuần</span>
+            <span class="rpt-chip" style="border-color:#80d0a8;background:#e8f8f0;color:#1a9e6c">BGĐ · RA Dept · Kinh doanh XK</span>
+          </div>
+        </div>
+        <div class="rpt-item">
+          <div class="rpt-num" style="color:#c07010">BC04 — SUPPLY CHAIN PERFORMANCE</div>
+          <div class="rpt-name">Chuỗi Cung ứng &amp; Hiệu suất Nhà cung cấp</div>
+          <div class="rpt-desc">Lead time thực tế vs kế hoạch theo NCC. Tỷ lệ giao hàng đúng hạn. Bao bì sơ cấp trong transit. ⚡ AI đánh giá rủi ro NCC và cảnh báo nguy cơ thiếu nguyên liệu.</div>
+          <div class="rpt-meta">
+            <span class="rpt-chip" style="border-color:#f0c890;background:#fff5e0;color:#c07010">M5 SCM</span>
+            <span class="rpt-chip" style="border-color:#f0c890;background:#fff5e0;color:#c07010">Hàng tuần</span>
+            <span class="rpt-chip" style="border-color:#f0c890;background:#fff5e0;color:#c07010">BGĐ · Procurement · Production</span>
+          </div>
+        </div>
+        <div class="rpt-item">
+          <div class="rpt-num" style="color:#7c5cfc">BC05 — PRODUCT DEVELOPMENT PIPELINE</div>
+          <div class="rpt-name">Pipeline Phát triển Sản phẩm &amp; Funnel R&amp;D</div>
+          <div class="rpt-desc">Số dự án theo giai đoạn (Research → Formulation → Submission → Launch). Dự án nào đang trễ gate. Thời gian trung bình R&amp;D → có số đăng ký. ⚡ AI dự báo sản phẩm nào sẵn sàng ra thị trường trong 12–24 tháng.</div>
+          <div class="rpt-meta">
+            <span class="rpt-chip" style="border-color:#c8b0f8;background:#f5f0ff;color:#7c5cfc">M4 R&D</span>
+            <span class="rpt-chip" style="border-color:#c8b0f8;background:#f5f0ff;color:#7c5cfc">Hàng tuần</span>
+            <span class="rpt-chip" style="border-color:#c8b0f8;background:#f5f0ff;color:#7c5cfc">BGĐ · R&D · Kinh doanh XK</span>
+          </div>
+        </div>
+        <div class="rpt-item">
+          <div class="rpt-num" style="color:#1a4fa0">BC06 — FINANCE OPERATIONS DASHBOARD</div>
+          <div class="rpt-name">Tài chính Vận hành &amp; Dòng tiền Nhà máy</div>
+          <div class="rpt-desc">Tổng tạm ứng chưa thanh toán. Giá trị xuất kho thành phẩm theo tháng. Vòng quay thanh toán NCC (DPO). Nhập kho NVL vs kế hoạch SX. ⚡ Alert tự động khi tạm ứng quá hạn hoặc chi phí vượt ngưỡng.</div>
+          <div class="rpt-meta">
+            <span class="rpt-chip" style="border-color:#b0c8f0;background:#eef3ff;color:#1a4fa0">M6 Finance</span>
+            <span class="rpt-chip" style="border-color:#b0c8f0;background:#eef3ff;color:#1a4fa0">Hàng ngày</span>
+            <span class="rpt-chip" style="border-color:#b0c8f0;background:#eef3ff;color:#1a4fa0">BGĐ · CFO · Kế toán</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="out-card">
+      <div class="out-card-hd" style="background:#fff3ec;border-color:#f0c0a0">
+        <div class="out-card-hd-icon">🔔</div>
+        <div class="out-card-hd-title">Cảnh báo Giám sát Realtime</div>
+        <div class="out-card-hd-sub" style="color:#c04010">Trigger tự động → gửi về <strong>Base Message + Email</strong> · Đúng người · Đúng lúc · GMP Compliant</div>
+      </div>
+      <div class="out-card-body">
+        <div class="rpt-item" style="border-color:#f5c0a0;background:#fff8f4">
+          <div class="rpt-num" style="color:#c04010">AL01 — LÔ HOLD / SAI LỆCH NGHIÊM TRỌNG</div>
+          <div class="rpt-name">Cảnh báo Deviation &amp; Lô Sản xuất Bất thường</div>
+          <div class="rpt-desc">Khi deviation mức nghiêm trọng được ghi nhận hoặc lô bị hold — hệ thống tự động gửi thông báo đến QA Manager + BGĐ kèm đánh giá tác động. ⚡ AI phân tích nguyên nhân gốc rễ sơ bộ.</div>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:6px;padding:7px 10px;background:#fff0e0;border-radius:6px;border:1px solid #f0c090">
+            <span style="font-size:16px">🔔</span>
+            <div style="flex:1;font-size:10px;color:#555;line-height:1.5"><strong style="color:#c04010">Alert trigger</strong> → <span style="background:#2d5a3d;color:#fff;border-radius:3px;padding:1px 6px;font-size:9px;font-weight:700">Base Message</span> → QA Manager + BGĐ</div>
+          </div>
+          <div class="rpt-meta" style="margin-top:6px">
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">M1 QA</span>
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">Realtime</span>
+            <span class="rpt-chip" style="border-color:#2d5a3d;background:#e8f5ee;color:#2d5a3d">Base Message</span>
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">QA · Production · BGĐ</span>
+          </div>
+        </div>
+        <div class="rpt-item" style="border-color:#f5c0a0;background:#fff8f4">
+          <div class="rpt-num" style="color:#c04010">AL02 — RA SẮP HẾT HIỆU LỰC</div>
+          <div class="rpt-name">Cảnh báo Gia hạn Đăng ký &amp; Pipeline Rủi ro</div>
+          <div class="rpt-desc">Khi số đăng ký sản phẩm còn &lt;90 ngày đến ngày hết hiệu lực — alert đến RA Dept + BGĐ kèm danh sách thị trường bị ảnh hưởng và giá trị doanh thu xuất khẩu có nguy cơ gián đoạn.</div>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:6px;padding:7px 10px;background:#fff0e0;border-radius:6px;border:1px solid #f0c090">
+            <span style="font-size:16px">📋</span>
+            <div style="flex:1;font-size:10px;color:#555;line-height:1.5"><strong style="color:#c04010">Alert trigger</strong> → <span style="background:#2d5a3d;color:#fff;border-radius:3px;padding:1px 6px;font-size:9px;font-weight:700">Base Message</span> + Email → RA Dept + BGĐ</div>
+          </div>
+          <div class="rpt-meta" style="margin-top:6px">
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">M3 RA</span>
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">Hàng ngày</span>
+            <span class="rpt-chip" style="border-color:#2d5a3d;background:#e8f5ee;color:#2d5a3d">Base Message</span>
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">RA Dept · BGĐ</span>
+          </div>
+        </div>
+        <div class="rpt-item" style="border-color:#f5c0a0;background:#fff8f4">
+          <div class="rpt-num" style="color:#c04010">AL03 — NCC GIAO TRỄ · RỦI RO CHUỖI CUNG ỨNG</div>
+          <div class="rpt-name">Cảnh báo Thiếu Nguyên liệu &amp; Rủi ro Gián đoạn</div>
+          <div class="rpt-desc">Khi NCC giao trễ &gt;7 ngày hoặc tồn kho NVL xuống dưới mức an toàn — alert đến Procurement + Production Planning. ⚡ AI đánh giá tác động đến kế hoạch SX và đề xuất NCC thay thế.</div>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:6px;padding:7px 10px;background:#fff0e0;border-radius:6px;border:1px solid #f0c090">
+            <span style="font-size:16px">⚠️</span>
+            <div style="flex:1;font-size:10px;color:#555;line-height:1.5"><strong style="color:#c04010">Alert trigger</strong> → <span style="background:#2d5a3d;color:#fff;border-radius:3px;padding:1px 6px;font-size:9px;font-weight:700">Base Message</span> → Procurement + Production + BGĐ</div>
+          </div>
+          <div class="rpt-meta" style="margin-top:6px">
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">M5 SCM</span>
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">Realtime</span>
+            <span class="rpt-chip" style="border-color:#2d5a3d;background:#e8f5ee;color:#2d5a3d">Base Message</span>
+            <span class="rpt-chip" style="border-color:#f0c0a0;background:#fff3ec;color:#c04010">Procurement · Production · BGĐ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="out-card-hd" style="background:#f0ecff;border-color:#c8b0f0;border-top:1px solid #c8b0f0">
+        <div class="out-card-hd-icon">🤖</div>
+        <div class="out-card-hd-title">AI — Trợ lý Quản trị</div>
+        <div class="out-card-hd-sub" style="color:#5830d8">Claude API · RAG · Chat · Auto-summary · Predictive RA Pipeline</div>
+      </div>
+      <div class="out-card-body">
+        <div class="ai-item">
+          <div class="ai-num">AI01 — HỎI ĐÁP DỮ LIỆU NỘI BỘ</div>
+          <div class="ai-name">Chat ngôn ngữ tự nhiên với 6 Mart Dược</div>
+          <div class="ai-desc">Lãnh đạo đặt câu hỏi bằng tiếng Việt — Claude truy vấn dữ liệu GMP và trả lời tức thì kèm số liệu cụ thể.</div>
+          <div class="ai-eg">"Phân xưởng nào có deviation nhiều nhất tháng này?" · "Lô SX-2024-015 đang ở trạng thái gì?" · "Còn bao nhiêu hồ sơ RA đang chờ tại thị trường Đức?"</div>
+          <div class="ai-meta"><span class="ai-chip">Tất cả 6 Mart</span><span class="ai-chip">Realtime</span></div>
+        </div>
+        <div class="ai-item">
+          <div class="ai-num">AI02 — TÓM TẮT TỰ ĐỘNG</div>
+          <div class="ai-name">Flash Report Chất lượng &amp; Sản xuất 7:30 AM</div>
+          <div class="ai-desc">Claude tổng hợp dữ liệu đêm qua, viết báo cáo ngắn về tình trạng lô SX, deviation mới, tồn kho NVL — gửi về Base Message 7:30 AM. Highlight điểm cần xử lý hôm nay.</div>
+          <div class="ai-meta"><span class="ai-chip">M1+M2+M5</span><span class="ai-chip">7:30 AM hàng ngày</span><span class="ai-chip">Base Message</span></div>
+        </div>
+        <div class="ai-item">
+          <div class="ai-num">AI03 — ĐỀ XUẤT &amp; DỰ BÁO</div>
+          <div class="ai-name">Phân tích Xu hướng RA &amp; Tối ưu Chuỗi Cung ứng</div>
+          <div class="ai-desc">Dự báo pipeline doanh thu từ hồ sơ RA đang xử lý. Đề xuất NCC thay thế khi có rủi ro. Phân tích xu hướng deviation để phòng ngừa trước. Forecast tồn kho nguyên liệu 3 tháng.</div>
+          <div class="ai-meta"><span class="ai-chip">M3+M4+M5</span><span class="ai-chip">Hàng tuần</span><span class="ai-chip">Base Message</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phân quyền -->
+  <div class="out-card">
+    <div class="out-card-hd" style="background:#f8f9fd"><div class="out-card-hd-title" style="font-size:13px">Phân quyền theo Bộ phận</div></div>
+    <div class="out-card-body" style="padding:0">
+      <table class="users-table">
+        <thead><tr><th>Bộ phận</th><th>Dashboard BC</th><th>Cảnh báo</th><th>AI Trợ lý</th><th>Data Mart</th></tr></thead>
+        <tbody>
+          <tr><td>👔 <strong>Ban Giám đốc</strong></td><td><span class="u-badge" style="background:#2d5a3d">BC01</span><span class="u-badge" style="background:#3d7a5a">BC02</span><span class="u-badge" style="background:#1a9e6c">BC03</span><span class="u-badge" style="background:#c07010">BC04</span><span class="u-badge" style="background:#7c5cfc">BC05</span><span class="u-badge" style="background:#1a4fa0">BC06</span></td><td><span class="u-badge" style="background:#c04010">AL01–03</span></td><td><span class="u-badge" style="background:#5830d8">AI01–03</span></td><td style="font-size:11px;color:#666">Tất cả 6 Mart</td></tr>
+          <tr><td>🧪 <strong>QA / QC Manager</strong></td><td><span class="u-badge" style="background:#2d5a3d">BC01</span><span class="u-badge" style="background:#3d7a5a">BC02</span></td><td><span class="u-badge" style="background:#c04010">AL01</span></td><td><span class="u-badge" style="background:#5830d8">AI01</span><span class="u-badge" style="background:#5830d8">AI02</span></td><td style="font-size:11px;color:#666">M1 · M2</td></tr>
+          <tr><td>🏭 <strong>Trưởng Phân xưởng</strong></td><td><span class="u-badge" style="background:#3d7a5a">BC02</span></td><td><span class="u-badge" style="background:#c04010">AL01</span><span class="u-badge" style="background:#c04010">AL03</span></td><td><span class="u-badge" style="background:#5830d8">AI01</span></td><td style="font-size:11px;color:#666">M2 · M5</td></tr>
+          <tr><td>📋 <strong>Phòng RA / Đăng ký</strong></td><td><span class="u-badge" style="background:#1a9e6c">BC03</span></td><td><span class="u-badge" style="background:#c04010">AL02</span></td><td><span class="u-badge" style="background:#5830d8">AI01</span><span class="u-badge" style="background:#5830d8">AI03</span></td><td style="font-size:11px;color:#666">M3 · M4</td></tr>
+          <tr><td>🚚 <strong>Procurement / Cung ứng</strong></td><td><span class="u-badge" style="background:#c07010">BC04</span></td><td><span class="u-badge" style="background:#c04010">AL03</span></td><td><span class="u-badge" style="background:#5830d8">AI01</span><span class="u-badge" style="background:#5830d8">AI02</span></td><td style="font-size:11px;color:#666">M5</td></tr>
+          <tr><td>💰 <strong>Tài chính / Kế toán</strong></td><td><span class="u-badge" style="background:#1a4fa0">BC06</span></td><td></td><td><span class="u-badge" style="background:#5830d8">AI01</span><span class="u-badge" style="background:#5830d8">AI02</span></td><td style="font-size:11px;color:#666">M6</td></tr>
+          <tr><td>🔬 <strong>R&amp;D / Phát triển SP</strong></td><td><span class="u-badge" style="background:#1a9e6c">BC03</span><span class="u-badge" style="background:#7c5cfc">BC05</span></td><td><span class="u-badge" style="background:#c04010">AL02</span></td><td><span class="u-badge" style="background:#5830d8">AI01</span><span class="u-badge" style="background:#5830d8">AI03</span></td><td style="font-size:11px;color:#666">M3 · M4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+// ── NAV TABS ──
+document.querySelectorAll('.nav-tab[data-page]').forEach(function(btn) {
+  btn.addEventListener('click', function() { goPage(this.dataset.page, this); });
+});
+
+// ── THEME TOGGLE ──
+var themeBtn = document.getElementById('themeBtn');
+if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+// ── STAIRCASE ARTICLES ──
+document.querySelectorAll('[data-goto]').forEach(function(el) {
+  el.addEventListener('click', function() {
+    var pg = this.dataset.goto;
+    var idx = pg === 'tm' ? 1 : 2;
+    var tab = document.querySelectorAll('.nav-tab')[idx];
+    goPage(pg, tab);
+  });
+});
+
+// ── PICK BUTTONS (sbox, bx, gs-item, dclose wired below) ──
+document.querySelectorAll('[data-pick]').forEach(function(el) {
+  el.addEventListener('click', function() { pick(this.dataset.pick); });
+});
+
+// ── DRAWER CLOSE ──
+var dc = document.getElementById('drawerClose');
+if (dc) dc.addEventListener('click', closeDrawer);
+
+// ── INIT ──
+setTimeout(playStairs, 200);
+
+}); // end DOMContentLoaded
+
+
+function goPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('visible');
+  if (btn && btn.classList) btn.classList.add('active');
+  if (id === 'ov') setTimeout(playStairs, 80);
+  if (id === 'tm') setTimeout(drawConnectors, 80);
+}
+
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.classList.toggle('light', !isDark);
+  document.getElementById('themeLabel').textContent = isDark ? 'Light' : 'Dark';
+  const ic = document.getElementById('themeIcon');
+  ic.innerHTML = isDark
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+function playStairs() {
+  const risers = document.querySelectorAll('#page-ov .riser');
+  const EO='cubic-bezier(0.16,1,0.3,1)',ES='cubic-bezier(0.2,0.7,0.2,1)';
+  const DL=[100,430,780,1150,1550];
+  risers.forEach((r,i)=>{
+    r.style.transformOrigin='bottom center';
+    r.animate([{transform:'scaleY(0.02)',opacity:0},{transform:'scaleY(1)',opacity:1}],{duration:750,delay:DL[i],fill:'forwards',easing:EO});
+    [...r.children].forEach((c,ci)=>{c.animate([{transform:'translateY(12px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:550,delay:DL[i]+400+ci*50,fill:'forwards',easing:ES});});
+  });
+  const cp=document.querySelector('#climbPath');
+  const tr=['#tBH','#tCG','#tBE','#tCr'].map(s=>document.querySelector(s));
+  const comet=document.querySelector('#comet'),arrow=document.querySelector('#climbArrow'),sp=document.querySelector('#sparkles');
+  if(!cp||!comet)return;
+  const L=cp.getTotalLength();
+  tr.forEach(t=>{if(t){t.style.strokeDasharray=L;t.style.strokeDashoffset=L;}});
+  const CD=400,CDU=2300;
+  tr.forEach((t,i)=>{if(!t)return;t.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:CDU-i*50,delay:CD+i*50,fill:'forwards',easing:'cubic-bezier(0.55,0.05,0.45,0.95)'});});
+  comet.animate([{opacity:0},{opacity:1,offset:.04},{opacity:1,offset:.92},{opacity:0}],{duration:CDU+180,delay:CD,fill:'forwards'});
+  const st=performance.now()+CD;let ls=0;
+  function mc(now){
+    const t=(now-st)/CDU,cl=Math.max(0,Math.min(1,t));
+    const e=cl<.5?4*cl*cl*cl:1-Math.pow(-2*cl+2,3)/2;
+    const pt=cp.getPointAtLength(e*L);
+    comet.setAttribute('transform',`translate(${pt.x},${pt.y})`);
+    if(now-ls>32&&cl>0&&cl<1){ls=now;const bp=cp.getPointAtLength(Math.max(0,e*L-(6+Math.random()*14)));const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#spark');u.setAttribute('transform',`translate(${bp.x+(Math.random()-.5)*12},${bp.y+(Math.random()-.5)*12}) scale(${.5+Math.random()*.8})`);sp.appendChild(u);u.animate([{opacity:1},{opacity:0}],{duration:600+Math.random()*400,fill:'forwards',easing:'ease-out'});setTimeout(()=>u.remove(),1200);}
+    if(cl<1)requestAnimationFrame(mc);
+  }
+  requestAnimationFrame(mc);
+  if(arrow){const pe=cp.getPointAtLength(L),pn=cp.getPointAtLength(L-8);const ang=Math.atan2(pe.y-pn.y,pe.x-pn.x)*180/Math.PI;arrow.setAttribute('transform',`translate(${pe.x},${pe.y}) rotate(${ang})`);arrow.style.opacity='0';arrow.animate([{opacity:0},{opacity:1}],{duration:380,delay:CD+CDU-60,fill:'both'}).onfinish=()=>{arrow.style.opacity='1';};}
+  const se=document.querySelector('.star-3d');
+  if(se){let ss=null;const P=3200;function sl(n){if(!ss)ss=n;se.style.transform=`scaleX(${Math.max(.08,Math.abs(Math.cos(((n-ss)%P)/P*360*Math.PI/180)))})`;requestAnimationFrame(sl);}setTimeout(()=>requestAnimationFrame(sl),2200);}
+}
+
+/* DRAWER DATA — Stella Pharm */
+const DATA={
+  base:{badge:'SỐ HÓA · NGUỒN 1',name:'BASE — Quản lý QA/QC & Sản xuất',tech:'BASE Platform · REST API + Webhook → n8n',cols:['Dữ liệu thu thập','Phương thức','Đầu ra Lake'],rows:[['Deviation, sự cố chất lượng','REST API realtime','raw_deviations → M1'],['Kiểm nghiệm QC, kết quả','Webhook → n8n','fact_qc_tests M1'],['Hồ sơ lô SX, batch record','Sync mỗi giờ','fact_batches M2'],['Công việc CAPA, follow-up','Batch daily','fact_capa M1']]},
+  erp:{badge:'SỐ HÓA · NGUỒN 2',name:'ERP / SAP — Kế hoạch SX & Tài chính',tech:'ERP/SAP · ODBC + Scheduled export · Airbyte',cols:['Module','Dữ liệu','Mart đích'],rows:[['Kế hoạch SX','Lô kế hoạch, timeline, NVL','M2 fact_batches'],['Tài chính','Tạm ứng, thanh toán NCC, quyết toán','M6 fact_finance'],['Mua hàng','Đặt hàng, giao nhận NVL/bao bì','M5 fact_procurement'],['RA/Đăng ký','Số đăng ký, thị trường, hiệu lực','M3 fact_registration']]},
+  excel:{badge:'SỐ HÓA · NGUỒN 3',name:'Excel / File — Legacy RA & GMP Docs',tech:'Google Drive · Python ETL · Tesseract OCR',cols:['Loại tài liệu','Xử lý','Kết quả'],rows:[['File RA hồ sơ đăng ký','Column mapping → chuẩn hóa','M3 fact_registration'],['Hồ sơ R&D dự án SP mới','Schema normalize','M4 fact_pipeline'],['NCC profile, audit report','OCR → text → extract fields','M5 dim_supplier'],['Báo cáo tài chính kế toán','Parse → validate → load','M6 fact_finance']]},
+  lake:{badge:'LƯU TRỮ · TẦNG 1',name:'Data Lake — Google Cloud Storage',tech:'GCS Standard · Partition by source+date · Immutable · GMP Audit Trail',cols:['Đặc điểm','Chi tiết','Lý do'],rows:[['Bất biến','Chỉ append, không xóa','GMP audit trail bắt buộc'],['Phân vùng','source / date / entity_type','Query hiệu quả'],['Định dạng','JSON event-sourced · PDF · CSV','Schema-on-read linh hoạt'],['Tuân thủ','21 CFR Part 11 compliant','Yêu cầu FDA/EMA']]},
+  dwh:{badge:'LƯU TRỮ · TẦNG 2',name:'Data Warehouse — BigQuery + Dataform',tech:'BigQuery · Dataform SQL DAG · Star schema · Nightly 2AM',cols:['Bảng','Nguồn từ','Cập nhật'],rows:[['fact_deviations','BASE API','Mỗi giờ'],['fact_batches','ERP/BASE','Hàng ngày'],['fact_registration','ERP + Excel','Hàng ngày'],['dim_products','ERP','Hàng ngày'],['fact_procurement','ERP','Hàng ngày']]},
+  n8n:{badge:'GIÁM SÁT · PIPELINE',name:'n8n / Airbyte — Pipeline Monitor',tech:'n8n self-host · Airbyte Cloud · Auto-retry · Log 30 ngày',cols:['Thành phần','Chức năng','Trạng thái'],rows:[['Airbyte connector','Sync data từ BASE, ERP','Chạy mỗi giờ'],['n8n workflow','Orchestrate flow, retry logic','Realtime trigger'],['Data quality check','Validate schema, null check','Alert khi lỗi'],['Log & audit','Ghi nhận mọi pipeline run','Lưu 30 ngày']]},
+  scheduler:{badge:'GIÁM SÁT · SCHEDULER',name:'Scheduler — Lịch chạy tự động',tech:'Cloud Scheduler · Cron jobs · n8n · Dataform',cols:['Job','Lịch chạy','Mô tả'],rows:[['Airbyte sync','Mỗi giờ','Incremental từ BASE, ERP'],['Dataform DAG','2:00 AM nightly','Transform Lake → DWH → Mart'],['Claude enrichment','3:00 AM nightly','AI làm giàu 6 Mart Dược'],['Flash report','7:30 AM hàng ngày','Tóm tắt gửi lãnh đạo']]},
+  claude:{badge:'GIÁM SÁT · AI ENGINE',name:'Claude API — Enrichment Engine',tech:'Claude claude-sonnet-4 · Anthropic API · Batch nightly + Realtime',cols:['Task AI','Input','Output enriched'],rows:[['Tóm tắt tình trạng lô','Batch record + QC result','ai_batch_status'],['Phân tích deviation','Hồ sơ sự cố + lịch sử','ai_deviation_analysis'],['Đánh giá rủi ro NCC','Lịch sử giao hàng + compliance','risk_level Low/Mid/High'],['Dự báo pipeline RA','Lịch sử xử lý RA theo thị trường','ra_forecast_months']]},
+  alert_sys:{badge:'GIÁM SÁT · ALERT ENGINE',name:'Alert Engine — Cảnh báo đa kênh',tech:'n8n trigger · Zalo API · Email SMTP · Base Message',cols:['Kênh','Trường hợp','Thời gian'],rows:[['Base Message','Lô hold, deviation critical','Realtime < 1 phút'],['Email','RA sắp hết hiệu lực, báo cáo tuần','7:30 AM / Realtime'],['Zalo OA','Alert NCC trễ, tồn kho thấp','Realtime'],['Dashboard badge','Hiển thị trên Looker Studio','Refresh 5 phút']]},
+  m1:{badge:'MART 1 · CHẤT LƯỢNG / DEVIATION',name:'Quality Control & Deviation Management',tech:'Nguồn: BASE · Cập nhật: mỗi giờ · Dùng cho: BC01, AL01',cols:['Chỉ số theo dõi','Ý nghĩa nghiệp vụ','Ai xem / Đầu ra'],rows:[['Số deviation mở theo PX','Sai lệch chưa đóng tại từng phân xưởng','QA Manager xem dashboard BC01'],['Thời gian xử lý sự cố','Thời gian TB từ ghi nhận → đóng deviation','KPI chất lượng GMP'],['Tỷ lệ mẫu đúng hạn','% mẫu QC trả kết quả đúng deadline','BC01 — KPI QC'],['Số CAPA đang theo dõi','Corrective Action đang thực hiện','BGĐ xem hàng tuần'],['⚡ Đánh giá xu hướng','Claude phân tích tần suất deviation theo PX','Alert AL01 khi vượt ngưỡng']]},
+  m2:{badge:'MART 2 · LÔ SẢN XUẤT',name:'Batch Tracking & Production Status',tech:'Nguồn: BASE + ERP · Cập nhật: mỗi giờ · Dùng cho: BC02, AL01',cols:['Chỉ số theo dõi','Ý nghĩa nghiệp vụ','Ai xem / Đầu ra'],rows:[['Trạng thái lô SX','In-process / QC hold / Released / Rejected','Production + QA theo dõi'],['Ngày xuất xưởng DK vs TT','Cam kết giao hàng vs thực tế hoàn thành','Logistics + BGĐ'],['Số lô bị hold','Lô đang bị giữ chờ QC review','Alert AL01 tự động'],['Tỷ lệ lô đạt KCS lần đầu','% lô qua kiểm nghiệm không cần tái test','KPI chất lượng SX'],['Lô cho xuất khẩu','Lô đáp ứng yêu cầu GMP thị trường đích','RA Dept + Kinh doanh XK']]},
+  m3:{badge:'MART 3 · ĐĂNG KÝ SẢN PHẨM (RA)',name:'Regulatory Affairs Tracker',tech:'Nguồn: ERP + Excel · Cập nhật: hàng ngày · Dùng cho: BC03, AL02',cols:['Chỉ số theo dõi','Ý nghĩa nghiệp vụ','Ai xem / Đầu ra'],rows:[['Hồ sơ theo trạng thái','Submitted/Under review/Approved/Expired × thị trường','RA Dept + BGĐ'],['Sắp hết hiệu lực','Số ĐK còn <90 ngày đến expiry date','Alert AL02 tự động'],['Số lần thay đổi bổ sung','RA03/04 — variation request','RA Dept theo dõi tiến độ'],['Pipeline xuất khẩu','Hồ sơ đang xử lý × thị trường × SP','BGĐ dự báo doanh thu XK'],['⚡ Dự báo timeline','Claude ước tính thời gian phê duyệt dựa trên lịch sử','RA Dept lập kế hoạch']]},
+  m4:{badge:'MART 4 · R&D PIPELINE',name:'Product Development Pipeline',tech:'Nguồn: ERP + Excel · Cập nhật: hàng tuần · Dùng cho: AI03',cols:['Chỉ số theo dõi','Ý nghĩa nghiệp vụ','Ai xem / Đầu ra'],rows:[['Dự án theo giai đoạn','Research/Formulation/Clinical/Submission/Launch','R&D + BGĐ'],['Thời gian theo gate','Thời gian thực tế tại từng giai đoạn vs kế hoạch','PM R&D theo dõi'],['Dự án trễ gate','Dự án quá hạn tại giai đoạn hiện tại','⚡ AI cảnh báo ưu tiên'],['Tỷ lệ thương mại hóa','% dự án R&D ra được sản phẩm thương mại','KPI hiệu quả R&D'],['Pipeline 12-24 tháng','SP dự kiến ra thị trường trong 1-2 năm tới','BGĐ + Kinh doanh lập kế hoạch']]},
+  m5:{badge:'MART 5 · CHUỖI CUNG ỨNG',name:'Supply Chain & Supplier Performance',tech:'Nguồn: ERP · Cập nhật: hàng ngày · Dùng cho: BC04, AL03',cols:['Chỉ số theo dõi','Ý nghĩa nghiệp vụ','Ai xem / Đầu ra'],rows:[['Lead time NCC','Thời gian thực tế từ PO → giao nhận theo NCC','Procurement đánh giá NCC'],['Tỷ lệ đúng hạn','% đơn hàng NCC giao đúng ngày cam kết','KPI Procurement'],['Tồn kho NVL','Số ngày tồn kho an toàn từng nguyên liệu','Production planning'],['Bao bì trong transit','Bao bì sơ cấp nhập khẩu đang vận chuyển','Logistics + Production'],['⚡ Rủi ro NCC','Claude đánh giá: Low/Mid/High dựa trên lịch sử','Alert AL03 tự động']]},
+  m6:{badge:'MART 6 · TÀI CHÍNH VẬN HÀNH',name:'Finance Operations Dashboard',tech:'Nguồn: ERP + Excel · Cập nhật: hàng ngày · Dùng cho: BGĐ, CFO',cols:['Chỉ số theo dõi','Ý nghĩa nghiệp vụ','Ai xem / Đầu ra'],rows:[['Tổng tạm ứng chưa TT','Giá trị tạm ứng nhà cung cấp chưa thanh toán','CFO + Kế toán'],['Giá trị xuất kho TP','Giá trị thành phẩm xuất kho tháng này','BGĐ + Kinh doanh'],['Vòng quay TT NCC (DPO)','Số ngày thanh toán trung bình cho NCC','Phòng TC theo dõi'],['Nhập kho NVL vs KH SX','Nguyên liệu nhập vs kế hoạch sản xuất','Production planning'],['Doanh thu xuất khẩu','Doanh thu theo thị trường × sản phẩm × tháng','BGĐ + Kinh doanh XK']]},
+  bc1:{badge:'GIÁM SÁT · BC01',name:'Dashboard Quality & Deviation',tech:'Looker Studio · Hàng ngày · QA Manager + BGĐ',cols:['Chỉ số','Câu hỏi quản trị','Biểu đồ'],rows:[['Deviation mở theo PX','Phân xưởng nào đang có sai lệch cao nhất?','Bar chart'],['Thời gian xử lý TB','Chúng ta đang mất bao lâu để đóng một sự cố?','Trend line'],['CAPA status','Còn bao nhiêu CAPA chưa hoàn thành? Trễ bao nhiêu?','Gantt / Table'],['⚡ AI xu hướng sai lệch','Có xu hướng tăng không? PX nào cần audit ưu tiên?','Alert badge']]},
+  bc2:{badge:'GIÁM SÁT · BC02',name:'Dashboard Batch Tracking',tech:'Looker Studio · Hàng ngày · Production + QA + BGĐ',cols:['Chỉ số','Câu hỏi quản trị','Chu kỳ'],rows:[['Lô theo trạng thái × PX','Lô nào đang bị hold? PX nào có hold rate cao nhất?','Kanban / Table'],['Hold rate theo PX','Phân xưởng nào đang có vấn đề chất lượng lô?','Bar chart'],['Ngày xuất xưởng KH vs TT','Lô nào đang chậm? Ảnh hưởng giao hàng không?','Scatter chart'],['Lô đủ điều kiện XK','Lô nào sẵn sàng xuất kho cho thị trường quốc tế?','Filter table']]},
+  bc3:{badge:'GIÁM SÁT · BC03',name:'Dashboard RA Tracker',tech:'Looker Studio · Hàng tuần · RA Dept + BGĐ',cols:['Chỉ số','Câu hỏi quản trị','Chu kỳ'],rows:[['Hồ sơ theo trạng thái × TT','Bao nhiêu hồ sơ đăng ký đang bị tắc tại từng thị trường?','Pipeline funnel'],['Sắp hết hiệu lực 90 ngày','Sản phẩm nào sắp hết hiệu lực cần gia hạn khẩn?','Alert table'],['Pipeline XK 12 tháng','Thị trường nào có pipeline mạnh nhất trong 12 tháng tới?','Timeline'],['⚡ Dự báo phê duyệt','Khi nào hồ sơ này được phê duyệt? Tự tin bao nhiêu %?','Probability bar']]},
+  bc4:{badge:'GIÁM SÁT · BC04',name:'Dashboard Supply Chain',tech:'Looker Studio · Hàng tuần · Procurement + Production + BGĐ',cols:['Chỉ số','Câu hỏi quản trị','Chu kỳ'],rows:[['Lead time NCC','NCC nào đang giao hàng trễ nhất? Bao nhiêu ngày?','Hàng tuần'],['Tỷ lệ đúng hạn','NCC nào là rủi ro cần đánh giá lại?','Hàng tuần'],['Tồn kho an toàn','Nguyên liệu nào sắp dưới mức an toàn?','Hàng ngày'],['⚡ Rủi ro NCC','Rủi ro gián đoạn chuỗi cung ứng đang ở mức nào?','Realtime']]},
+  bc5:{badge:'GIÁM SÁT · BC05',name:'Dashboard R&D Pipeline',tech:'Looker Studio · Hàng tuần · R&D + BGĐ + Kinh doanh XK',cols:['Chỉ số','Câu hỏi quản trị','Chu kỳ'],rows:[['Dự án theo giai đoạn','Bao nhiêu sản phẩm sẽ ra thị trường trong 12–24 tháng?','Funnel chart'],['Dự án trễ gate','Dự án nào đang trễ gate? Nguyên nhân là gì?','Alert table'],['Thời gian TB R&D → Launch','Mất bao lâu từ nghiên cứu đến có số đăng ký?','Trend line'],['⚡ AI dự báo SP ra TT','Sản phẩm nào có khả năng ra thị trường sớm nhất?','Timeline 12–24 tháng']]},
+  bc6:{badge:'GIÁM SÁT · BC06',name:'Dashboard Finance Operations',tech:'Looker Studio · Hàng ngày · CFO + Kế toán + BGĐ',cols:['Chỉ số','Câu hỏi quản trị','Chu kỳ'],rows:[['Tạm ứng chưa thanh toán','Tổng tạm ứng chưa thanh toán là bao nhiêu? NCC nào quá hạn?','Hàng ngày'],['Xuất kho TP theo tháng','Giá trị xuất kho thành phẩm tháng này là bao nhiêu?','Bar chart tháng'],['DPO — vòng quay TT NCC','Vòng quay thanh toán NCC đang ở mức nào? Có rủi ro không?','Trend line'],['⚡ Alert tạm ứng quá hạn','Tạm ứng nào đã quá hạn cần xử lý ngay hôm nay?','Realtime']]},
+  al1:{badge:'CẢNH BÁO · AL01',name:'Alert Lô Hold / Deviation Critical',tech:'Trigger: deviation critical hoặc lô bị hold · Base Message + Email · QA + BGĐ',cols:['Điều kiện','Hành động','Nội dung gửi'],rows:[['Deviation mức Critical','Push Base Message + Email','Tên PX, mã deviation, tác động'],['Lô bị QC hold','Notify QA Manager + Production','Mã lô, nguyên nhân sơ bộ'],['⚡ AI phân tích','Đề xuất nguyên nhân gốc rễ','Báo cáo RCA sơ bộ tự động']]},
+  al2:{badge:'CẢNH BÁO · AL02',name:'Alert RA Sắp Hết Hiệu lực',tech:'Trigger: expiry_date - today < 90 ngày · Email + Base Message · RA Dept + BGĐ',cols:['Điều kiện','Hành động','Nội dung'],rows:[['<90 ngày hết hiệu lực','Alert RA Dept + BGĐ','Tên SP, thị trường, ngày hết hạn'],['<30 ngày hết hiệu lực','Escalate BGĐ khẩn','Giá trị XK có nguy cơ gián đoạn'],['Hồ sơ gia hạn bị tắc','Follow-up tự động','Đề xuất phương án xử lý']]},
+  al3:{badge:'CẢNH BÁO · AL03',name:'Alert NCC Giao Trễ · Rủi ro Chuỗi Cung ứng',tech:'Trigger: delay > 7 ngày hoặc tồn kho < safety stock · Base Message · Procurement + Production',cols:['Điều kiện','Hành động','Kết quả'],rows:[['NCC giao trễ > 7 ngày','Alert Procurement + Production','Danh sách NVL bị ảnh hưởng'],['Tồn kho < safety stock','Cảnh báo production planning','Điều chỉnh lịch SX'],['⚡ NCC risk = High','Đề xuất NCC thay thế','AI gợi ý nhà cung cấp backup']]},
+  ai1:{badge:'AI · AI01',name:'Hỏi đáp Dữ liệu Nội bộ Dược',tech:'Claude API · RAG · BigQuery · Chat UI · 6 Mart',cols:['Loại câu hỏi','Ví dụ','Mart nguồn'],rows:[['Chất lượng & deviation','PX nào có deviation nhiều nhất tháng 6?','M1'],['Lô sản xuất','Lô SX-2024-015 đang ở trạng thái gì?','M2'],['Đăng ký sản phẩm','Còn bao nhiêu hồ sơ RA đang chờ tại Đức?','M3'],['Chuỗi cung ứng','NCC nào có tỷ lệ giao hàng tệ nhất Q2?','M5']]},
+  ai2:{badge:'AI · AI02',name:'Tóm tắt Flash Report tự động',tech:'Claude API · Scheduled 7:30AM · n8n · Email + Base Message',cols:['Loại','Tần suất','Gửi đến'],rows:[['Flash report chất lượng + SX','7:30 AM hàng ngày','QA Manager + BGĐ'],['Tóm tắt tuần RA + SCM','Thứ 6 17:00','Ban lãnh đạo'],['Alert summary deviation','Khi có bất thường critical','QA + Production + BGĐ'],['Báo cáo chuỗi cung ứng','Hàng tuần','Procurement + Production']]},
+  ai3:{badge:'AI · AI03',name:'Đề xuất & Dự báo Xu hướng',tech:'Claude API · Time-series · Predictive · Hàng tuần',cols:['Phân tích','Input','Output'],rows:[['Dự báo pipeline RA','Lịch sử phê duyệt theo TT','Timeline ước tính ± 2 tháng'],['Xu hướng deviation','Lịch sử M1 theo PX','Cảnh báo nguy cơ trước 2 tuần'],['Tối ưu chuỗi cung ứng','M5 + lịch sử NCC','Đề xuất NCC backup'],['Forecast doanh thu XK','M3 pipeline + M2 batch ready','Dự báo XK quý tới']]},
+};
+
+let cur=null;
+function pick(id){
+  if(cur===id){closeDrawer();return;}
+  cur=id;
+  document.querySelectorAll('.bx,.sbox,.gs-item').forEach(e=>e.classList.remove('active'));
+  const el=document.getElementById('b-'+id)||document.getElementById('s-'+id)||document.getElementById('u-'+id);
+  if(el)el.classList.add('active');
+  const d=DATA[id];if(!d)return;
+  document.getElementById('db').textContent=d.badge;
+  document.getElementById('dn').textContent=d.name;
+  document.getElementById('dt').textContent=d.tech;
+  const body=document.getElementById('dd');
+  body.innerHTML=d.cols.map((c,i)=>`<div><div class="dlbl">${c}</div>${d.rows.map(r=>`<div class="drow"><div class="ddot"></div><div class="dtxt">${r[i]||''}</div></div>`).join('')}</div>`).join('');
+  const dr=document.getElementById('drawer');
+  dr.style.display='flex';
+  dr.style.flexDirection='column';
+}
+function closeDrawer(){
+  document.getElementById('drawer').style.cssText='display:none';
+  document.querySelectorAll('.bx,.sbox,.gs-item').forEach(e=>e.classList.remove('active'));
+  cur=null;
+}
+
+function drawConnectors(){
+  const svg=document.getElementById('overlay');
+  while(svg.lastChild&&svg.lastChild.tagName!=='defs')svg.removeChild(svg.lastChild);
+  const grid=document.getElementById('mgrid');
+  if(!grid)return;
+  const base=grid.getBoundingClientRect();
+  function rc(id){
+    const el=document.getElementById(id);if(!el)return null;
+    const r=el.getBoundingClientRect();
+    return{cy:r.top-base.top+r.height/2,rx:r.right-base.left,lx:r.left-base.left,
+           ty:r.top-base.top,by:r.bottom-base.top};
+  }
+  function drawLine(x1,y1,x2,y2,color,dashed,width,dur,delay){
+    const mx=(x1+x2)/2;
+    const d=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',d);p.setAttribute('stroke',color);
+    p.setAttribute('stroke-width',width||1.3);p.setAttribute('fill','none');
+    p.setAttribute('stroke-linecap','round');p.setAttribute('marker-end','url(#ah)');
+    p.setAttribute('opacity','0.48');
+    if(dashed)p.setAttribute('stroke-dasharray',dashed);
+    svg.appendChild(p);
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('r','3.5');dot.setAttribute('fill',color);dot.setAttribute('opacity','0');
+    const am=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+    am.setAttribute('path',d);am.setAttribute('dur',dur+'s');am.setAttribute('begin',delay+'s');
+    am.setAttribute('repeatCount','indefinite');am.setAttribute('calcMode','spline');
+    am.setAttribute('keySplines','0.42 0 0.58 1');
+    const af=document.createElementNS('http://www.w3.org/2000/svg','animate');
+    af.setAttribute('attributeName','opacity');af.setAttribute('values','0;0.9;0.9;0');
+    af.setAttribute('keyTimes','0;0.08;0.88;1');af.setAttribute('dur',dur+'s');
+    af.setAttribute('begin',delay+'s');af.setAttribute('repeatCount','indefinite');
+    dot.appendChild(am);dot.appendChild(af);svg.appendChild(dot);
+  }
+  const lake=rc('b-lake');
+  [['s-base','#f5a623',-11,-8,2.2,0.0],
+   ['s-erp','#1a4fa0',0,0,2.2,0.55],
+   ['s-excel','#2d5a3d',11,8,2.2,1.1]
+  ].forEach(([id,c,dy1,dy2,dur,dl])=>{
+    const f=rc(id);if(!f||!lake)return;
+    drawLine(f.rx,f.cy+dy1,lake.lx,lake.cy+dy2,c,'5 3',1.2,dur,dl);
+  });
+  const dwh=rc('b-dwh');
+  const marts=[
+    ['b-m1','#2d5a3d',2.5,0.0],
+    ['b-m2','#3d7a5a',2.6,0.3],
+    ['b-m3','#1a9e6c',2.7,0.6],
+    ['b-m4','#7c5cfc',2.8,0.9],
+    ['b-m5','#c07010',2.9,1.2],
+    ['b-m6','#1a4fa0',3.0,1.5],
+  ];
+  marts.forEach(([mid,c,dur,dl],i)=>{
+    const t=rc(mid);if(!dwh||!t)return;
+    const spread=-10+i*4;
+    drawLine(dwh.rx,dwh.cy+spread,t.lx,t.cy,c,null,1.2,dur,dl);
+  });
+}
+
+window.addEventListener('resize',()=>{
+  if(document.getElementById('page-tm').classList.contains('visible'))drawConnectors();
+});
+setTimeout(playStairs,200);
+</script>
+</body>
+</html>
